@@ -1,0 +1,22 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Das Gerät ist bereits eingerichtet."
+        },
+        "error": {
+            "cannot_connect": "Verbindung fehlgeschlagen",
+            "invalid_auth": "Ungültige Zugangsdaten",
+            "invalid_link": "Der Server hat eine leere Antwort gesendet. Meist ist der Name des MapShare-Links ungültig. Prüfe, ob du die Karte unter folgender Adresse öffnen kannst: https://share.garmin.com/LINK_NAME_HERE",
+            "password_required": "Für diesen Link ist ein Passwort erforderlich.",
+            "unknown": "Unerwarteter Fehler"
+        },
+        "step": {
+            "user": {
+                "data": {
+                    "link_name": "Name des MapShare-Links",
+                    "link_password": "Passwort für den MapShare-Link"
+                }
+            }
+        }
+    }
+}
