@@ -52,24 +52,41 @@ async def async_setup_entry(
 
 
 class _LocateButtonMixin:
-    """Shared metadata and press behavior for locate buttons."""
+    """Shared metadata, availability, and press behavior for locate buttons."""
 
     _attr_attribution = DATA_ATTRIBUTION
     _attr_has_entity_name = True
     _attr_translation_key = "locate_device"
     _attr_icon = "mdi:crosshairs-gps"
 
-    def __init__(
+    _locate_coordinator: MapShareCoordinator
+    _assigned_device_id: str
+    _locate_imei: str | None
+
+    def _init_locate(
         self,
         coordinator: MapShareCoordinator,
         assigned_device_id: str,
+        imei: str | None = None,
     ) -> None:
         self._locate_coordinator = coordinator
         self._assigned_device_id = assigned_device_id
+        self._locate_imei = imei
+
+    @property
+    def available(self) -> bool:
+        """Return False while a locate request is waiting for a newer location."""
+        base_available = getattr(super(), "available", True)
+        if not base_available:
+            return False
+        return not self._locate_coordinator.is_locate_waiting(imei=self._locate_imei)
 
     async def async_press(self) -> None:
         """Trigger the locate request when pressed."""
-        await self._locate_coordinator.async_locate_device(self._assigned_device_id)
+        await self._locate_coordinator.async_locate_device(
+            device_id=self._assigned_device_id,
+            imei=self._locate_imei,
+        )
 
 
 class MapShareAttachedLocateButton(
@@ -84,7 +101,7 @@ class MapShareAttachedLocateButton(
         assigned_device_id: str,
     ) -> None:
         MapShareBaseEntity.__init__(self, imei, coordinator)
-        _LocateButtonMixin.__init__(self, coordinator, assigned_device_id)
+        self._init_locate(coordinator, assigned_device_id, imei=imei)
         self._attr_unique_id = (
             f"{coordinator.map_link_name}-{imei}-{assigned_device_id}-locate"
         )
@@ -101,7 +118,7 @@ class MapShareStandaloneLocateButton(
         assigned_device_id: str,
     ) -> None:
         CoordinatorEntity.__init__(self, coordinator)
-        _LocateButtonMixin.__init__(self, coordinator, assigned_device_id)
+        self._init_locate(coordinator, assigned_device_id, imei=None)
         self._attr_unique_id = (
             f"{coordinator.map_link_name}-{assigned_device_id}-locate"
         )
