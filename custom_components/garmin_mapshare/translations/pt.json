@@ -14,8 +14,26 @@
             "user": {
                 "data": {
                     "link_name": "Nome do MapShare",
-                    "link_password": "Senha do MapShare Link"
+                    "link_password": "Senha do MapShare Link",
+                    "assigned_device_id": "ID do dispositivo atribuído (opcional)"
                 }
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "title": "Opções do Garmin MapShare",
+                "data": {
+                    "assigned_device_id": "ID do dispositivo atribuído (opcional)"
+                }
+            }
+        }
+    },
+    "entity": {
+        "button": {
+            "locate_device": {
+                "name": "Localizar dispositivo"
             }
         }
     }

@@ -4,7 +4,8 @@
       "user": {
         "data": {
           "link_name": "MapShare Link Name",
-          "link_password": "MapShare Link Password"
+          "link_password": "MapShare Link Password",
+          "assigned_device_id": "Assigned Device ID (optional)"
         }
       }
     },
@@ -15,6 +16,23 @@
     },
     "abort": {
       "already_configured": "[%key:common::config_flow::abort::already_configured_device%]"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Garmin MapShare Options",
+        "data": {
+          "assigned_device_id": "Assigned Device ID (optional)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "locate_device": {
+        "name": "Locate device"
+      }
     }
   }
 }
