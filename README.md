@@ -29,10 +29,13 @@ page in Home Assistant (once per every MapShare link you wish to track).
 
 Each time you set up a new instance of this integration, the configuration flow will ask you for some basic information:
 
-| Name              | Description                                                                                                     |
-| ----------------- | --------------------------------------------------------------------------------------------------------------- |
-| Map Link Name     | The unique name from the MapShare link URL, e.g. `MyName` if the URL is `https://share.garmin.com/share/MyName` |
-| Map Link Password | The password used to protect the MapShare link (if password-protected)                                          |
+| Name                         | Description                                                                                                     |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Map Link Name                | The unique name from the MapShare link URL, e.g. `MyName` if the URL is `https://share.garmin.com/share/MyName` |
+| Map Link Password            | The password used to protect the MapShare link (if password-protected)                                          |
+| Assigned Device ID (optional)| Optional Garmin MapShare `AssignedDeviceId` for the device. When set, exposes a **Locate device** button entity. |
+
+You can add, update, or clear the **Assigned Device ID** later via the integration's **Configure** (options) dialog in Home Assistant; saving reloads the integration automatically.
 
 > [!IMPORTANT]  
 > **Please read: Do not use the username and password that the Garmin owner uses to log in.** This integration uses
@@ -69,6 +72,16 @@ The `device_tracker` entity represents the current GPS coordinates, and will app
 
 Entities denoted as "disabled by default" are disabled because they are redundant or considered less useful, but they
 can be enabled by the user from the device page if desired.
+
+### Button
+
+When **Assigned Device ID** is configured, an additional device entry is created with a button entity:
+
+| Name          | Entity Name     | Description                                                                                             |
+| ------------- | --------------- | ------------------------------------------------------------------------------------------------------- |
+| Locate device | `locate_device` | Sends a locate request to Garmin MapShare (`Map/LocateDevices`) for the configured `AssignedDeviceId`. |
+
+NOTE: This is only possibly if "request location" is configured in Garmin MapShare, and it may have costs associated depending on your plan.
 
 ## Tips and Tricks
 
